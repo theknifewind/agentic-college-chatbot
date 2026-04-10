@@ -12,6 +12,8 @@
     "moduleResolution": "Bundler",
     "esModuleInterop": true,
     "strict": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
