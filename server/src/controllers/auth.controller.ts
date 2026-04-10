@@ -21,7 +21,7 @@ export const register = async (req: Request, res: Response, next: NextFunction):
     user = new User({ name, email, password: hashedPassword, phone });
     await user.save();
 
-    const token = generateToken({ userId: user._id as string, email: user.email });
+    const token = generateToken({ userId: user._id.toString(), email: user.email });
     res.status(201).json({ success: true, token, user: { id: user._id, name: user.name, email: user.email, phone: user.phone } });
   } catch (error) {
     next(error);
@@ -48,7 +48,7 @@ export const login = async (req: Request, res: Response, next: NextFunction): Pr
       return;
     }
 
-    const token = generateToken({ userId: user._id as string, email: user.email });
+    const token = generateToken({ userId: user._id.toString(), email: user.email });
     res.status(200).json({ success: true, token, user: { id: user._id, name: user.name, email: user.email, phone: user.phone } });
   } catch (error) {
     next(error);

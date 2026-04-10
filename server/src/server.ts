@@ -7,7 +7,7 @@ const start = async (): Promise<void> => {
   try {
     await connectDB();
     app.listen(PORT, () => {
-      console.log(`EduReach Server is running!`);
+      console.log(`EduTech Server is running!`);
       console.log(`URL: http://localhost:${PORT}`);
     });
   } catch (error) {

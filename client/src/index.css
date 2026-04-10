@@ -5,7 +5,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-on-surface font-lexend antialiased;
+    @apply bg-background text-on-surface font-lexend antialiased selection:bg-primary/30 selection:text-white;
   }
   
   h1, h2, h3, h4, h5, h6 {

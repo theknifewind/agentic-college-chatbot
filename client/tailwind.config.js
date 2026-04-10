@@ -7,14 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#004d99",
-        "primary-container": "#1565c0",
-        secondary: "#006b5f",
-        background: "#f7f9fb",
-        surface: "#f7f9fb",
-        "surface-low": "#f2f4f6",
-        "surface-lowest": "#ffffff",
-        "on-surface": "#191c1e"
+        primary: "#8b5cf6",
+        "primary-container": "#6d28d9",
+        secondary: "#f43f5e",
+        background: "#030303",
+        surface: "#0a0a0a",
+        "surface-low": "#111111",
+        "surface-lowest": "#1a1a1a",
+        "on-surface": "#f8fafc",
+        "on-surface-variant": "#94a3b8"
       },
       fontFamily: {
         manrope: ['Manrope', 'sans-serif'],

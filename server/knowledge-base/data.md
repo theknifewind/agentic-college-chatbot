@@ -1,5 +1,5 @@
 # AuraTech University Overview
-Welcome to AuraTech University (also known casually as XYZ College). We are a premier futuristic open-campus institution located in the heart of Silicon Valley, surrounded by sprawling green grounds and high-tech architectural buildings.
+Welcome to AuraTech University. We are a premier futuristic open-campus institution located in the heart of Silicon Valley, surrounded by sprawling green grounds and high-tech architectural buildings.
 
 ## Admissions & Fee Structure
 - **Application Deadline:** The standard application deadline for Fall intake is November 1st. 

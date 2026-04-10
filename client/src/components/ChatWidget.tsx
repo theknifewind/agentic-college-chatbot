@@ -11,7 +11,7 @@ interface Message {
 const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'agent', content: 'Hi there! I am your AI concierge. Feel free to ask me anything about admissions, courses, or college deadlines!' }
+    { role: 'agent', content: 'Hi there! I am EduReach, your AuraTech AI assistant. Feel free to ask me anything about admissions, courses, or campus life!' }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -68,12 +68,17 @@ const ChatWidget: React.FC = () => {
 
       {/* Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 w-[350px] sm:w-[400px] h-[500px] bg-white rounded-2xl shadow-2xl z-50 flex flex-col border border-[#c2c6d4]/30 overflow-hidden transform transition-all animate-in slide-in-from-bottom border-opacity-50">
+        <div className="fixed bottom-6 right-6 w-[350px] sm:w-[400px] h-[550px] bg-surface rounded-3xl shadow-2xl z-50 flex flex-col border border-white/10 overflow-hidden transform transition-all animate-in slide-in-from-bottom backdrop-blur-xl">
           {/* Header */}
-          <div className="bg-gradient-to-r from-primary to-primary-container p-4 flex justify-between items-center text-white">
-            <div className="flex items-center gap-2">
-              <Bot className="w-6 h-6" />
-              <h3 className="font-manrope font-bold text-lg">AI Concierge</h3>
+          <div className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-5 flex justify-between items-center z-20 relative">
+            <div className="flex items-center gap-3">
+              <div className="bg-white/20 p-2 rounded-full">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg font-manrope">EduReach AI</h3>
+                <p className="text-xs text-white/80 font-lexend">AuraTech University Assistant</p>
+              </div>
             </div>
             <button onClick={() => setIsOpen(false)} className="hover:bg-white/20 p-1 rounded-full transition-colors cursor-pointer chat-close-btn">
               <X className="w-5 h-5" />
@@ -81,13 +86,13 @@ const ChatWidget: React.FC = () => {
           </div>
 
           {/* Chat Body */}
-          <div className="flex-1 p-4 overflow-y-auto bg-[#f7f9fb] space-y-4">
+          <div className="flex-1 p-4 overflow-y-auto bg-background space-y-4">
             {messages.map((msg, idx) => (
               <div key={idx} className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-[#1565c0] text-white' : 'bg-secondary text-white'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-primary' : 'bg-secondary'} text-white`}>
                   {msg.role === 'user' ? <UserIcon className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                 </div>
-                <div className={`max-w-[75%] p-3 text-sm font-lexend rounded-2xl ${msg.role === 'user' ? 'bg-[#1565c0] text-white rounded-tr-none' : 'bg-white border border-[#c2c6d4]/20 text-[#191c1e] rounded-tl-none shadow-sm'}`}>
+                <div className={`max-w-[80%] p-3.5 text-sm font-lexend rounded-2xl ${msg.role === 'user' ? 'bg-primary text-white rounded-tr-none' : 'bg-surface-lowest border border-white/5 text-on-surface rounded-tl-none shadow-sm'}`}>
                   {msg.role === 'user' ? (
                     msg.content
                   ) : (
@@ -103,10 +108,10 @@ const ChatWidget: React.FC = () => {
                 <div className="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center shrink-0">
                   <Bot className="w-4 h-4" />
                 </div>
-                <div className="bg-white border border-[#c2c6d4]/20 text-gray-500 p-3 text-sm rounded-2xl rounded-tl-none flex items-center gap-1.5 shadow-sm">
-                  <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></div>
-                  <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                  <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                <div className="bg-surface-lowest border border-white/5 text-gray-400 p-3.5 text-sm rounded-2xl rounded-tl-none flex items-center gap-1.5 shadow-sm">
+                  <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce"></div>
+                  <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                  <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
                 </div>
               </div>
             )}
@@ -114,20 +119,20 @@ const ChatWidget: React.FC = () => {
           </div>
 
           {/* Input Area */}
-          <form onSubmit={handleSend} className="p-3 bg-white border-t border-[#eceef0] flex gap-2">
+          <form onSubmit={handleSend} className="p-4 bg-surface border-t border-white/5 flex gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question..."
-              className="flex-1 bg-[#f2f4f6] border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary/40 focus:outline-none"
+              className="flex-1 bg-surface-low border border-white/5 rounded-2xl px-4 py-2.5 text-sm font-lexend focus:ring-2 focus:ring-primary/40 focus:outline-none text-on-surface"
             />
             <button
               type="submit"
               disabled={isTyping || !input.trim()}
-              className="bg-primary text-white p-2 w-10 h-10 rounded-xl flex items-center justify-center hover:bg-primary-container disabled:opacity-50 transition-colors"
+              className="bg-primary text-white p-2.5 w-11 h-11 rounded-2xl flex items-center justify-center hover:bg-primary-container disabled:opacity-50 transition-all shadow-lg shadow-primary/20"
             >
-              <Send className="w-4 h-4" />
+              <Send className="w-5 h-5" />
             </button>
           </form>
         </div>

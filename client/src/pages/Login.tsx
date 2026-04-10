@@ -30,26 +30,30 @@ const Login: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col justify-center items-center p-6 relative overflow-hidden">
-      <div className="absolute -top-32 -right-32 w-96 h-96 bg-primary opacity-5 rounded-full blur-3xl"></div>
-      <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#942500] opacity-5 rounded-full blur-3xl"></div>
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -mr-64 -mt-64"></div>
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] -ml-64 -mb-64"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.03)_0%,transparent_70%)] pointer-events-none"></div>
 
-      <div className="w-full max-w-md bg-surface-lowest p-10 rounded-[1.5rem] shadow-[0px_12px_32px_rgba(25,28,30,0.06)] relative z-10 border border-[#c2c6d4]/15">
-        <div className="mb-10 text-center">
-          <h1 className="text-display-lg text-4xl mb-2 text-primary font-manrope font-bold">EduReach</h1>
-          <p className="text-on-surface-variant font-lexend text-sm">Sign in to your Academic Curator</p>
+      <div className="w-full max-w-md bg-surface-lowest/40 p-10 rounded-[2.5rem] shadow-2xl relative z-10 border border-white/5 backdrop-blur-2xl">
+        <div className="mb-12 text-center">
+          <div className="inline-flex p-4 bg-primary/10 rounded-3xl border border-primary/20 mb-6 group hover:scale-110 transition-transform">
+            <Lock className="w-8 h-8 text-primary" />
+          </div>
+          <h1 className="text-4xl mb-3 text-white font-manrope font-bold tracking-tight">AuraTech</h1>
+          <p className="text-on-surface-variant font-lexend text-base">Sign in to your Academic Curator</p>
         </div>
 
-        {error && <div className="bg-red-100 text-red-700 p-4 rounded-xl mb-6 text-sm">{error}</div>}
+        {error && <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-4 rounded-2xl mb-8 text-sm font-lexend text-center">{error}</div>}
 
-        <form onSubmit={handleLogin} className="space-y-6">
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Email Address</label>
-            <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+        <form onSubmit={handleLogin} className="space-y-8">
+          <div className="space-y-3">
+            <label className="block text-xs font-bold uppercase tracking-[0.1em] text-on-surface-variant ml-1">Email Address</label>
+            <div className="relative group">
+              <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors w-5 h-5" />
               <input 
                 type="email" 
                 required
-                className="w-full bg-[#f2f4f6] rounded-xl py-3 pl-12 pr-4 focus:bg-white focus:outline-none focus:ring-2 ring-primary/40 transition-all text-[#191c1e]"
+                className="w-full bg-surface-low/50 border border-white/5 rounded-2xl py-4 pl-14 pr-5 focus:bg-surface-low/80 focus:outline-none focus:ring-2 ring-primary/40 focus:border-primary/50 transition-all text-white font-lexend"
                 placeholder="student@university.edu"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -57,14 +61,14 @@ const Login: React.FC = () => {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Password</label>
-            <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+          <div className="space-y-3">
+            <label className="block text-xs font-bold uppercase tracking-[0.1em] text-on-surface-variant ml-1">Password</label>
+            <div className="relative group">
+              <Lock className="absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors w-5 h-5" />
               <input 
                 type="password" 
                 required
-                className="w-full bg-[#f2f4f6] rounded-xl py-3 pl-12 pr-4 focus:bg-white focus:outline-none focus:ring-2 ring-primary/40 transition-all text-[#191c1e]"
+                className="w-full bg-surface-low/50 border border-white/5 rounded-2xl py-4 pl-14 pr-5 focus:bg-surface-low/80 focus:outline-none focus:ring-2 ring-primary/40 focus:border-primary/50 transition-all text-white font-lexend"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -75,14 +79,19 @@ const Login: React.FC = () => {
           <button 
             type="submit" 
             disabled={isLoading}
-            className="w-full bg-gradient-to-br from-primary to-primary-container text-white py-4 rounded-xl font-semibold hover:opacity-90 transition-opacity flex justify-center items-center shadow-lg shadow-primary/20"
+            className="w-full bg-gradient-to-br from-primary to-primary-container text-white py-4.5 rounded-2xl font-bold uppercase tracking-wider text-sm hover:scale-[1.02] active:scale-[0.98] transition-all flex justify-center items-center shadow-xl shadow-primary/20 disabled:opacity-50 mt-4"
           >
-            {isLoading ? 'Authenticating...' : 'Sign In'}
+            {isLoading ? (
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span>Authenticating...</span>
+              </div>
+            ) : 'Sign In'}
           </button>
         </form>
 
-        <p className="mt-8 text-center text-sm font-lexend text-gray-500">
-          Don't have an account? <Link to="/signup" className="text-primary font-semibold hover:underline">Create Account</Link>
+        <p className="mt-10 text-center text-sm font-lexend text-on-surface-variant">
+          Don't have an account? <Link to="/signup" className="text-primary font-bold hover:text-white transition-colors underline-offset-4 hover:underline ml-1">Create Account</Link>
         </p>
       </div>
     </div>
