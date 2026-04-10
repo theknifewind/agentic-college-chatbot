@@ -44,4 +44,3 @@ AuraTech is a next-generation collegiate platform for **AuraTech University**, f
 To update the AI's internal logic about AuraTech (tuition, mentors, events), modify `server/knowledge-base/data.md`. The EduReach assistant will ingest changes immediately!
 
 ---
-*Built with ❤️ for the AuraTech University Community.*
