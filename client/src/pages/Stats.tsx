@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, DollarSign, Target, Briefcase } from 'lucide-react';
+import { TrendingUp, IndianRupee, Target, Briefcase } from 'lucide-react';
 
 const Stats: React.FC = () => {
   return (
@@ -23,17 +23,17 @@ const Stats: React.FC = () => {
           
           <div className="bg-surface-lowest p-8 rounded-[2.5rem] border border-white/5 shadow-xl text-center backdrop-blur-md">
             <div className="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-500/20">
-              <DollarSign className="w-6 h-6" />
+              <IndianRupee className="w-6 h-6" />
             </div>
-            <h3 className="text-4xl font-bold font-manrope text-white mb-2">$145k</h3>
-            <p className="text-on-surface-variant font-lexend text-sm">Average B.S. starting salary</p>
+            <h3 className="text-4xl font-bold font-manrope text-white mb-2">₹18.5 LPA</h3>
+            <p className="text-on-surface-variant font-lexend text-sm">Average B.Tech starting salary</p>
           </div>
 
           <div className="bg-surface-lowest p-8 rounded-[2.5rem] border border-white/5 shadow-xl text-center backdrop-blur-md">
             <div className="w-12 h-12 bg-violet-500/10 text-violet-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-violet-500/20">
               <TrendingUp className="w-6 h-6" />
             </div>
-            <h3 className="text-4xl font-bold font-manrope text-white mb-2">$185k</h3>
+            <h3 className="text-4xl font-bold font-manrope text-white mb-2">₹26.5 LPA</h3>
             <p className="text-on-surface-variant font-lexend text-sm">Average MBA starting salary (+ Equity)</p>
           </div>
 
